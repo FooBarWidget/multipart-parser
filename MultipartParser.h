@@ -206,11 +206,13 @@ private:
 			if (index - 1 >= lookbehindSize) {
 				setError("Parser bug: index overflows lookbehind buffer. "
 					"Please send bug report with input file attached.");
-				throw std::out_of_range("index overflows lookbehind buffer");
+				state = ERROR;
+				return;
 			} else if (index - 1 < 0) {
 				setError("Parser bug: index underflows lookbehind buffer. "
 					"Please send bug report with input file attached.");
-				throw std::out_of_range("index underflows lookbehind buffer");
+				state = ERROR;
+				return;
 			}
 			lookbehind[index - 1] = c;
 		} else if (prevIndex > 0) {
